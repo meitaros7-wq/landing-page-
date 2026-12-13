@@ -53,6 +53,21 @@ p{margin:0 0 14px}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
 .lead{font-size:19px;color:var(--mute);max-width:34em}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;background:var(--b);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 10px 30px -10px var(--b)}
+.cta{border:0;font-family:inherit;cursor:pointer}
+.join{width:100%;max-width:460px;background:var(--p);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:left;box-shadow:0 20px 50px -25px #000}
+.join h3{margin:0 0 4px;font-size:19px;font-weight:800}
+.join .jsub{margin:0 0 14px;color:var(--mute);font-size:15px;line-height:1.45}
+.join input{display:block;width:100%;box-sizing:border-box;min-height:52px;margin:0 0 10px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:17px}
+.join input::placeholder{color:#7f8aa6}
+.join input:focus{outline:2px solid var(--b);outline-offset:1px;border-color:var(--b)}
+.join .cta{width:100%;margin-top:4px}
+.join .cta[disabled]{opacity:.7;cursor:wait}
+.join .jerr{margin:10px 0 0;color:#ff9a8a;font-size:15px}
+.join .jdone{margin:0;font-size:17px;line-height:1.5}
+.join .jdone b{display:block;font-size:20px;margin-bottom:4px;color:var(--ink)}
+.final .join{margin:26px auto 0}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cta:hover{background:#4b7aff}
 .cta:focus-visible{outline:3px solid var(--b2);outline-offset:3px}
 .sure{font-size:15px;color:var(--mute);margin-top:10px}
@@ -117,7 +132,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sample{font-size:13px;color:var(--mute);text-align:center;padding:10px 16px;background:#070b15}
 @media(max-width:860px){.hero,.timer{grid-template-columns:minmax(0,1fr)}.phone{max-width:320px}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof figure:last-child{display:none}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.heroText{display:contents}.hero h1{order:0;margin:0}.hero .ask{order:1;margin:0}.hero .lead{order:1;margin:0}.hero .phone{order:2}.hero>.heroText>.cta{order:3}.hero .sure{order:4;margin:0}.hero .count{order:5;margin:0}.hero .dl{order:6;margin:0}.hero{gap:16px}}
+@media(max-width:860px){.heroText{display:contents}.hero h1{order:0;margin:0}.hero .ask{order:1;margin:0}.hero .lead{order:1;margin:0}.hero .phone{order:2}.hero>.heroText>.cta,.hero>.heroText>.join{order:3}.hero .sure{order:4;margin:0}.hero .count{order:5;margin:0}.hero .dl{order:6;margin:0}.hero{gap:16px}}
 @media(max-width:600px){.hero .cta{width:100%}.count div{min-width:0;flex:1}}
 </style>
 </head>
@@ -133,7 +148,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="heroText">
    <h1>Every match you lose is telling you something.</h1>
    <p class="ask">So what did you learn from your last match?</p>
-   <a class="cta" href="https://grapplemind.net/#join">Join free early access</a>
+   <button class="cta" type="button" data-join>Join free early access</button>
    <div class="sure">Free. For gi and no-gi, competitors and everyone who just loves to train.</div>
    <div class="count" aria-label="Time left to join early access">
     <div><b data-k="d">0</b><span>days</span></div>
@@ -181,7 +196,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
    <h2>Stop forgetting the detail you learned on Tuesday</h2>
    <p class="mute">You leave class with something great. By the weekend it's gone. With GrappleMind the detail becomes a drill, the drill goes into your plan, and when you step on the mat the phone is already counting it down for you.</p>
-   <a class="cta" href="https://grapplemind.net/#join">Join free early access</a>
+   <button class="cta" type="button" data-join>Join free early access</button>
   </div>
   <div class="clock" aria-label="Example drill timer">
    <div class="dr">Drill · Hook and off-balance</div>
@@ -231,9 +246,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <div><b data-k="m">0</b><span>minutes</span></div>
    <div><b data-k="s">0</b><span>seconds</span></div>
   </div>
-  <p style="margin-top:26px"><a class="cta" href="https://grapplemind.net/#join">Join free early access</a></p>
+  <p style="margin-top:26px"><button class="cta" type="button" data-join>Join free early access</button></p>
  </div>
 </section>
+
+<form class="join" id="joinForm" hidden novalidate>
+ <div id="joinRow">
+  <h3>Get free early access</h3>
+  <p class="jsub">Leave your name and email. We'll send your access code to your inbox.</p>
+  <label class="sr" for="jName">Your name</label>
+  <input id="jName" type="text" autocomplete="name" enterkeyhint="next" placeholder="Your name">
+  <label class="sr" for="jEmail">Your email</label>
+  <input id="jEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" enterkeyhint="go" placeholder="Your email">
+  <button class="cta" type="submit" id="jSubmit">Join free early access</button>
+  <p class="jerr" id="jErr" role="alert" hidden></p>
+ </div>
+ <p class="jdone" id="jDone" role="status" hidden><b>You're in.</b>Check your email. We'll send your access code there.</p>
+</form>
 
 <footer class="band" style="padding-block:22px">
  <div class="wrap">
@@ -263,6 +292,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var v=document.getElementById('vslv'),b=document.getElementById('vslplay'),w=document.getElementById('vsl'),q=[25,50,75,100],sent={};
   b.addEventListener('click',function(){w.classList.add('on');v.controls=true;v.muted=false;v.play();if(typeof gtag==='function')gtag('event','video_start',{video_title:'grapplemind_vsl'});});
   v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration*100;q.forEach(function(k){if(p>=k-0.5&&!sent[k]){sent[k]=1;if(typeof gtag==='function')gtag('event','video_progress',{video_title:'grapplemind_vsl',video_percent:k});}});});
+})();
+</script>
+<script>
+(function(){
+  var ENDPOINT="https://beta.grapplemind.net/api/early-access";
+  var f=document.getElementById('joinForm'),n=document.getElementById('jName'),e=document.getElementById('jEmail'),
+      sb=document.getElementById('jSubmit'),er=document.getElementById('jErr'),done=false,last=null;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function open(btn){
+    if(last&&last!==btn)last.hidden=false;
+    btn.insertAdjacentElement('afterend',f);btn.hidden=true;last=btn;f.hidden=false;
+    f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    if(!done)setTimeout(function(){n.focus({preventScroll:true})},400);
+    if(typeof gtag==='function')gtag('event','join_open',{page:'early-access'});
+  }
+  document.querySelectorAll('[data-join]').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+  function fail(m,el){er.textContent=m;er.hidden=false;if(el)el.focus();}
+  f.addEventListener('input',function(){er.hidden=true});
+  f.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    if(!n.value.trim())return fail('Write your name.',n);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()))return fail('Enter an email like name@example.com',e);
+    sb.disabled=true;sb.textContent='Signing you up';
+    var payload=JSON.stringify({name:n.value.trim(),email:e.value.trim(),page:'early-access'});
+    try{
+      try{
+        var r=await fetch(ENDPOINT,{method:'POST',body:payload,redirect:'follow'});
+        var j=await r.json().catch(function(){return {}});
+        if(!(r.ok&&j.ok!==false))throw new Error(j.error||'bad response');
+      }catch(err){
+        if(!(err instanceof TypeError))throw err;
+        await fetch(ENDPOINT,{method:'POST',body:payload,mode:'no-cors'});
+      }
+    }catch(err){
+      sb.disabled=false;sb.textContent='Join free early access';
+      return fail('The sign-up did not go through. Try again in a minute.');
+    }
+    done=true;
+    if(typeof gtag==='function')gtag('event','generate_lead',{method:'early_access_vsl_page'});
+    document.getElementById('joinRow').hidden=true;document.getElementById('jDone').hidden=false;
+  });
 })();
 </script>
 </body>
