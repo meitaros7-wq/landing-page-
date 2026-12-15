@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://grapplemind.net/</loc>
     <lastmod>2026-11-27</lastmod>
@@ -46,6 +46,15 @@
   </url>
   <url>
     <loc>https://grapplemind.net/early-access/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://grapplemind.net/early-access/img/vsl-poster.jpg</video:thumbnail_loc>
+      <video:title>GrappleMind: every match you lose is telling you something</video:title>
+      <video:description>A 90 second introduction to GrappleMind, the AI match analysis app for BJJ: upload a match, it marks the moments that mattered, turns them into your playbook, and sets the drill timer on the mat.</video:description>
+      <video:content_loc>https://grapplemind.net/early-access/grapplemind-vsl.mp4</video:content_loc>
+      <video:duration>92</video:duration>
+      <video:publication_date>2026-12-13T15:10:54+02:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>

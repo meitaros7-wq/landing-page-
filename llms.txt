@@ -18,4 +18,5 @@
 ## Product
 
 - [GrappleMind home and early access](https://grapplemind.net/): what the app does, FAQ, and sign-up for early access.
+- [GrappleMind free early access and video](https://grapplemind.net/early-access/): a 90 second video of what GrappleMind does (upload a match, it marks the moments that mattered for both athletes, turns them into notes, chapters and folders, and sets the drill timer on the mat), with its full transcript. Used by the NXTGEN competition team from Israel, including IBJJF World and European champions, and by people who train twice a week for fun. Free early-access sign-up closes January 1, 2027.
 - Contact: office@grapplemind.net
