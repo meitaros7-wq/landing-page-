@@ -399,3 +399,4 @@ h3 { font-size: 1.15rem; line-height: 1.25; }
 .ghost:hover { background: var(--glass); }
 .score__board { position: sticky; top: 80px; z-index: 5; background: var(--ground); }
 @media (max-width: 760px) { .score__board { top: 64px; } }
+.foot .legal { flex-basis: 100%; font-size: 0.6875rem; color: var(--ink-subtle); opacity: 0.6; }
