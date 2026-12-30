@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get the GrappleMind app</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#142440">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<!--
+  The QR code on the printed flyers and posters (Lisbon, January 2027) opens this page: https://grapplemind.net/app
+  The code is on paper and cannot change, so NEVER move, rename or delete this page. To change where it leads, fill in or
+  replace the two store links here. While a phone's store link is empty, that phone goes to the home page.
+-->
+<script>
+  var STORES = {
+    apple: '',  // https://apps.apple.com/app/id0000000000
+    google: ''  // https://play.google.com/store/apps/details?id=net.grapplemind.app (once the app is public there)
+  };
+  var ua = navigator.userAgent;
+  var phone = /android/i.test(ua) ? 'google'
+    : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? 'apple' // an iPad says it is a Mac
+    : '';
+  if (phone) location.replace(STORES[phone] || '/');
+  else if (!STORES.apple && !STORES.google) location.replace('/');
+</script>
+<style>
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#142440;color:#f4f7fc;font-family:Manrope,"Helvetica Neue",Arial,sans-serif;text-align:center}
+main{padding:32px 24px}
+img{display:block;margin:0 auto 20px;width:88px;height:88px;border-radius:20px}
+h1{margin:0 0 24px;font-size:28px;line-height:34px;font-weight:800;letter-spacing:-.02em}
+a{display:block;box-sizing:border-box;width:260px;margin:0 auto 12px;padding:15px 20px;border-radius:999px;background:#226cf0;color:#fff;font-size:17px;line-height:22px;font-weight:700;text-decoration:none}
+a[hidden]{display:none}
+a:focus-visible{outline:3px solid #8fb8ff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<img src="/icon-512.png" alt="">
+<h1>Get the GrappleMind app</h1>
+<a id="apple" hidden>App Store</a>
+<a id="google" hidden>Google Play</a>
+<noscript><a href="/">Go to grapplemind.net</a></noscript>
+</main>
+<script>
+  ['apple', 'google'].forEach(function (s) {
+    if (STORES[s]) { var a = document.getElementById(s); a.href = STORES[s]; a.hidden = false; }
+  });
+</script>
+</body>
+</html>
